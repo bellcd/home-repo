@@ -1,8 +1,19 @@
 # Testing Conventions
 
+## Test behavior at the seams
+
+Test behavior thoroughly: above all what a user sees, and what crosses the seams between modules.
+Implementation details stay untested. A shallow test that restates the code breaks on every refactor and catches nothing.
+When a refactor keeps behavior, the tests may move to the new interface, as long as every behavior tested before is still tested.
+
 ## Exercise the real code under test
 
 Always use the actual production code being tested. E.g. when unit testing an HTTP endpoint, import and use the production code that creates the endpoint. Do not re-create the endpoint inside the test.
+
+## Fakes record calls
+
+A fake records every call and returns canned results.
+Behavior that lives in the real adapter, such as dedupe, retries or validation, is tested at the adapter with a stubbed transport, so the fake never carries a copy of it.
 
 ## One focus per test
 
@@ -63,6 +74,19 @@ A field that can't be pinned exactly takes an `expect.any()` / `expect.stringCon
 ## No loops in test bodies
 
 Spell each case out as its own assertion line, even when that repeats the matcher and the expected value. The repetition is the point. Each line reads on its own.
+
+## Pin an absence by its subject
+
+A test that pins something absent or forbidden asserts on the subject itself: the path, name or behavior.
+Check the pin by rewording: if the forbidden thing could come back in other words and the test still pass, the pin is too weak.
+The assertion checks what the title says, and cases that differ by input get their own tests.
+
+```ts
+// Prefer
+expect(prompt).not.toContain('.github/');
+// Over
+expect(prompt).not.toContain('untouched');
+```
 
 ## Assert what your own code controls
 
