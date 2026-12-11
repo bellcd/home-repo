@@ -1,5 +1,11 @@
 # Testing Conventions
 
+## Test behavior at the seams
+
+Test behavior thoroughly: above all what a user sees, and what crosses the seams between modules.
+Implementation details stay untested. A shallow test that restates the code breaks on every refactor and catches nothing.
+When a refactor keeps behavior, the tests may move to the new interface, as long as every behavior tested before is still tested.
+
 ## Exercise the real code under test
 
 Always use the actual production code being tested. E.g. when unit testing an HTTP endpoint, import and use the production code that creates the endpoint. Do not re-create the endpoint inside the test.
