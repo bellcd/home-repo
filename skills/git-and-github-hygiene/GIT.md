@@ -83,6 +83,8 @@ Once a branch is on the remote, every further change goes on as a new commit, ho
 
 History that other people or CI can already see stays as it is. Rewriting it drops review context, detaches comments from their commits, and can discard someone else's work on the branch.
 
+To bring a pushed branch up to date, merge the base branch in; don't rebase. This holds for instructions written to other agents too, such as a PR comment asking for a catch-up.
+
 `--force-with-lease` makes a force push safer, not wanted.
 
 Before the first push, rebasing and amending are fine.
