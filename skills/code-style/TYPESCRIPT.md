@@ -11,7 +11,7 @@ General style rules in [JAVASCRIPT.md](JAVASCRIPT.md) also apply to TypeScript f
   type User = z.infer<typeof zUser>;
   ```
 
-- Never reach for a type by indexed access, e.g. `SubscriptionStatus['type']` or `ReturnType<typeof f>['items'][number]`. Use the named type, exporting it where it's defined if it isn't yet. Or inline it if it fits on a line: `'trialing' | 'active'`.
+- Never reach for a type by indexed access, e.g. `SubscriptionStatus['type']` or `ReturnType<typeof f>['items'][number]`. Use the named type, and export it only if another module imports it. Or inline it if it fits on a line: `'trialing' | 'active'`.
 - Only use the `satisfies` keyword when it's actually needed.
 - Use `undefined` instead of `null` for app-internal absence. Reserve `null` for boundaries to systems you don't control: E.g. React render returns, DOM/framework API types, external payloads.
 - Replace a non-null assertion (`x!`) with a check that throws, or narrow the type so no check is needed. `?.`, a `??` default or a skipping `if` aren't replacements: they turn the case the assertion called impossible into a silent default or skip. In a test, `?.` is fine when the assertion after it fails on `undefined`:
